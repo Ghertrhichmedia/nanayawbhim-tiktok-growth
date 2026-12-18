@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <title>Orbit — TikTok Growth Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Orbit home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>orbit<span class="brand-period">.</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <button class="account-switcher" type="button" id="accountSwitcher">
+        <span class="avatar">N</span>
+        <span class="account-copy"><strong>@nanayawbhim</strong><small>TikTok account</small></span>
+        <span class="chevron">⌄</span>
+      </button>
+      <div class="nav-label">MENU</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-item" data-page="studio"><span class="nav-icon">✳</span>Content studio</button>
+        <button class="nav-item" data-page="calendar"><span class="nav-icon">▦</span>Content calendar<span class="nav-count" id="calendarCount">0</span></button>
+        <button class="nav-item" data-page="engagement"><span class="nav-icon">♡</span>Engagement<span class="nav-count">3</span></button>
+        <button class="nav-item" data-page="analytics"><span class="nav-icon">⌁</span>Analytics</button>
+        <button class="nav-item" data-page="assistant"><span class="nav-icon">✧</span>AI assistant</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-tip">
+        <span class="tip-icon">✦</span>
+        <strong>Grow with intention</strong>
+        <p>Consistent, original content beats shortcuts every time.</p>
+        <button type="button" class="text-button" data-go="studio">Explore ideas <span>→</span></button>
+      </div>
+      <button class="nav-item settings-link" data-page="settings"><span class="nav-icon">⚙</span>Settings & integrations</button>
+      <div class="profile-mini"><span class="avatar small">N</span><span><strong>Nanayaw Bhim</strong><small>Creator workspace</small></span><span class="online-dot"></span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" type="button" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumbCurrent">Overview</strong></div>
+        <div class="topbar-actions">
+          <div class="demo-pill"><span></span> Demo data</div>
+          <button class="icon-button notification-button" type="button" aria-label="Notifications" id="notificationButton">♧<i></i></button>
+          <a class="profile-link" href="https://www.tiktok.com/@nanayawbhim" target="_blank" rel="noopener noreferrer">View TikTok <span>↗</span></a>
+        </div>
+      </header>
+
+      <section class="page active" id="page-overview">
+        <div class="page-heading">
+          <div><p class="eyebrow"><span id="dashboardDate"></span> <span class="live-label"><i></i> Workspace ready</span></p><h1>Your growth, <span class="gradient-text">in focus.</span></h1><p class="heading-subtitle">A clearer view of your content, community, and what to do next.</p></div>
+          <button class="primary-button" type="button" data-go="studio"><span>＋</span> Create content</button>
+        </div>
+        <div class="notice-banner"><span class="notice-symbol">ⓘ</span><span><strong>Sample dashboard</strong> — metrics and recommendations below are illustrative until you connect an approved TikTok integration.</span><button type="button" class="notice-link" data-go="settings">Connect account <span>→</span></button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total followers</span><span class="stat-icon purple">♙</span></div><div class="stat-value">12,840</div><div class="stat-bottom"><span class="positive">↗ 8.2%</span><span>vs. last 30 days</span><span class="sparkline purple-line">▁▂▁▃▂▄▃▅</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Video views</span><span class="stat-icon blue">▶</span></div><div class="stat-value">284.6K</div><div class="stat-bottom"><span class="positive">↗ 12.6%</span><span>vs. last 30 days</span><span class="sparkline blue-line">▁▂▃▂▄▃▅▆</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Total likes</span><span class="stat-icon pink">♡</span></div><div class="stat-value">36,291</div><div class="stat-bottom"><span class="positive">↗ 5.4%</span><span>vs. last 30 days</span><span class="sparkline pink-line">▁▃▂▃▂▄▅▄</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Engagement rate</span><span class="stat-icon green">✳</span></div><div class="stat-value">6.84<span class="unit">%</span></div><div class="stat-bottom"><span class="positive">↗ 1.2%</span><span>vs. last 30 days</span><span class="sparkline green-line">▂▁▃▂▄▃▅▆</span></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel performance-panel">
+            <div class="panel-heading"><div><h2>Performance overview</h2><p>Your audience is showing up. Keep the momentum going.</p></div><select id="chartRange" aria-label="Performance date range"><option>Last 7 days</option><option>Last 30 days</option><option>Last 90 days</option></select></div>
+            <div class="chart-legend"><span><i class="legend-dot violet"></i>Views</span><span><i class="legend-dot cyan"></i>Followers</span><span class="chart-total">284,620 <small>total views</small></span></div>
+            <div class="chart-wrap"><div class="chart-y-labels"><span>50k</span><span>40k</span><span>30k</span><span>20k</span><span>10k</span><span>0</span></div>
+              <svg class="performance-chart" viewBox="0 0 760 220" preserveAspectRatio="none" role="img" aria-label="Illustrative views and follower growth chart">
+                <defs><linearGradient id="areaViolet" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".28"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient></defs>
+                <g class="grid-lines"><path d="M0 10H760M0 50H760M0 90H760M0 130H760M0 170H760M0 210H760"/></g>
+                <path class="chart-area" d="M0 168 C38 155 52 128 94 143 S150 166 188 130 S250 144 282 106 S340 128 376 105 S440 119 470 78 S530 101 565 63 S630 95 660 52 S720 77 760 25 V210 H0Z"/>
+                <path class="chart-line violet-stroke" d="M0 168 C38 155 52 128 94 143 S150 166 188 130 S250 144 282 106 S340 128 376 105 S440 119 470 78 S530 101 565 63 S630 95 660 52 S720 77 760 25"/>
+                <path class="chart-line cyan-stroke" d="M0 190 C36 186 60 174 94 180 S150 186 188 169 S250 182 282 160 S340 171 376 155 S440 168 470 142 S530 156 565 133 S630 147 660 119 S720 135 760 104"/>
+              </svg>
+              <div class="chart-x-labels"><span>Oct 14</span><span>Oct 15</span><span>Oct 16</span><span>Oct 17</span><span>Oct 18</span><span>Oct 19</span><span>Oct 20</span></div>
+            </div>
+          </article>
+          <article class="panel schedule-panel">
+            <div class="panel-heading"><div><h2>Coming up</h2><p>Your next scheduled content</p></div><button class="icon-button small-icon" type="button" data-go="calendar" aria-label="Open calendar">↗</button></div>
+            <div id="upcomingList" class="upcoming-list"></div>
+            <button type="button" class="outline-button full-button" data-go="calendar">Open content calendar <span>→</span></button>
+          </article>
+        </div>
+        <div class="dashboard-grid lower-grid">
+          <article class="panel recommendations-panel">
+            <div class="panel-heading"><div><div class="section-title"><span class="sparkle">✧</span><h2>Ideas for your next move</h2></div><p>Thoughtful suggestions to keep your content fresh.</p></div><span class="ai-badge">✦ INSIGHTS</span></div>
+            <div class="recommendation-list">
+              <div class="recommendation"><span class="rec-number">01</span><div><strong>Try a “day in my life” opening</strong><p>Start with a specific moment or unexpected detail to earn attention in the first few seconds.</p><div class="tag-row"><span>#storytelling</span><span>Hook idea</span></div></div><button class="rec-action" data-go="studio" type="button" aria-label="Explore content ideas">↗</button></div>
+              <div class="recommendation"><span class="rec-number">02</span><div><strong>Give your audience something to answer</strong><p>A genuine, niche-specific question can invite more thoughtful comments from viewers.</p><div class="tag-row"><span>Community</span><span>Conversation starter</span></div></div><button class="rec-action" data-go="studio" type="button" aria-label="Explore content ideas">↗</button></div>
+            </div>
+          </article>
+          <article class="panel engagement-summary">
+            <div class="panel-heading"><div><h2>Engagement inbox</h2><p>Replies to review before you send</p></div><span class="inbox-count">3</span></div>
+            <div class="inbox-preview"><span class="comment-avatar ca1">K</span><div><strong>@kofi.creates</strong><p>Love this perspective! How did you get started?</p><small>2 hours ago · Suggested reply ready</small></div></div>
+            <div class="inbox-preview"><span class="comment-avatar ca2">A</span><div><strong>@ama_daily</strong><p>This is exactly what I needed to hear 🙌</p><small>5 hours ago · Suggested reply ready</small></div></div>
+            <button type="button" class="outline-button full-button" data-go="engagement">Review replies <span>→</span></button>
+          </article>
+        </div>
+        <footer class="page-footer"><span>Orbit · Your creator workspace</span><span>Organic growth takes time. Your results will vary.</span></footer>
+      </section>
+
+      <section class="page" id="page-studio">
+        <div class="page-heading"><div><p class="eyebrow">MAKE SOMETHING WORTH WATCHING</p><h1>Content <span class="gradient-text">studio.</span></h1><p class="heading-subtitle">Turn a spark into a story your audience wants to stay for.</p></div><span class="ai-badge">✦ CREATOR TOOLS</span></div>
+        <div class="studio-layout">
+          <div class="panel creator-form">
+            <div class="panel-heading"><div><h2>Build your next video</h2><p>Start with a topic. Make it your own.</p></div><span class="mini-sparkle">✧</span></div>
+            <label class="field-label" for="topicInput">What do you want to talk about?</label>
+            <textarea id="topicInput" placeholder="e.g. Finding confidence as a new creator..." rows="3"></textarea>
+            <div class="field-row"><div><label class="field-label" for="formatSelect">Video length</label><select id="formatSelect"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="60">60 seconds</option></select></div><div><label class="field-label" for="toneSelect">Vibe</label><select id="toneSelect"><option>Conversational</option><option>Funny</option><option>Educational</option><option>Storytelling</option><option>Motivational</option></select></div></div>
+            <button class="primary-button generate-button" type="button" id="generateButton"><span>✧</span> Generate a concept</button>
+            <p class="disclaimer">Drafts are starting points, not predictions of virality. Edit to sound like you.</p>
+          </div>
+          <div class="panel output-panel" id="studioOutput">
+            <div class="empty-output"><div class="empty-orbit">✧</div><h3>Your next idea starts here</h3><p>Enter a topic and we’ll shape it into a hook, script, caption, and hashtag set.</p><div class="example-topics"><button type="button" class="example-chip">Creator journey</button><button type="button" class="example-chip">A lesson I learned</button><button type="button" class="example-chip">Behind the scenes</button></div></div>
+          </div>
+        </div>
+        <div class="panel hashtag-panel"><div class="panel-heading"><div><h2>Hashtag planner</h2><p>Use a focused mix of topic, community, and discovery tags.</p></div><span class="tag-count">3 groups</span></div><div class="hashtag-groups"><div><span class="hashtag-label">YOUR TOPIC</span><div class="hashtag-pills"><span>#CreatorJourney</span><span>#DailyLessons</span><span>#YourNiche</span></div></div><div><span class="hashtag-label">COMMUNITY</span><div class="hashtag-pills"><span>#CreatorCommunity</span><span>#LearnTogether</span></div></div><div><span class="hashtag-label">DISCOVERY</span><div class="hashtag-pills"><span>#TikTokCreators</span><span>#ForYou</span></div></div></div><p class="disclaimer">Hashtags above are examples, not live trend data. Relevance matters more than volume.</p></div>
+      </section>
+
+      <section class="page" id="page-calendar">
+        <div class="page-heading"><div><p class="eyebrow">PLAN WITH ROOM TO BE HUMAN</p><h1>Content <span class="gradient-text">calendar.</span></h1><p class="heading-subtitle">A simple rhythm beats a perfect schedule. Add drafts and reminders here.</p></div><button class="primary-button" id="addPostButton" type="button"><span>＋</span> Schedule a post</button></div>
+        <div class="notice-banner"><span class="notice-symbol">ⓘ</span><span>Scheduling here saves a local reminder only. It does <strong>not</strong> publish to TikTok. Official publishing access requires TikTok app approval.</span><button type="button" class="notice-link" data-go="settings">Integration details <span>→</span></button></div>
+        <div class="calendar-toolbar panel"><button class="month-nav" type="button" id="prevMonth" aria-label="Previous month">‹</button><h2 id="calendarMonth"></h2><button class="month-nav" type="button" id="nextMonth" aria-label="Next month">›</button><button class="today-button" type="button" id="todayButton">Today</button><span class="calendar-legend"><i></i> Planned</span></div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+        <div class="panel calendar-posts"><div class="panel-heading"><div><h2>Your planned posts</h2><p>Saved on this device</p></div><span class="inbox-count" id="postCount">0</span></div><div id="postList" class="post-list"></div></div>
+      </section>
+
+      <section class="page" id="page-engagement">
+        <div class="page-heading"><div><p class="eyebrow">THOUGHTFUL ENGAGEMENT, ALWAYS YOUR CALL</p><h1>Community <span class="gradient-text">inbox.</span></h1><p class="heading-subtitle">Draft a response, review it, then choose what to send yourself.</p></div><span class="pending-badge"><i></i> 3 to review</span></div>
+        <div class="notice-banner safety-banner"><span class="notice-symbol">♡</span><span>Comments and creator cards here are fictional demo examples, not live TikTok data. Likes, follows, and comments always stay manual.</span></div>
+        <div class="engagement-tabs"><button class="eng-tab active" data-filter="comments">Comments <span>3</span></button><button class="eng-tab" data-filter="discover">Creator discovery <span>2</span></button></div>
+        <div id="engagementContent"></div>
+      </section>
+
+      <section class="page" id="page-analytics">
+        <div class="page-heading"><div><p class="eyebrow">UNDERSTAND WHAT RESONATES</p><h1>Audience <span class="gradient-text">analytics.</span></h1><p class="heading-subtitle">Use real account insights to find patterns worth repeating.</p></div><button class="outline-button" type="button" data-go="settings">Connect data source <span>→</span></button></div>
+        <div class="notice-banner"><span class="notice-symbol">ⓘ</span><span>Charts and examples on this page are illustrative demo data. TikTok analytics are not connected yet.</span></div>
+        <div class="stats-grid analytics-stats"><article class="stat-card"><div class="stat-top"><span>New followers</span><span class="stat-icon purple">＋</span></div><div class="stat-value">+1,024</div><div class="stat-bottom"><span class="positive">↗ 8.2%</span><span>last 30 days</span></div></article><article class="stat-card"><div class="stat-top"><span>Avg. views / video</span><span class="stat-icon blue">▶</span></div><div class="stat-value">18.7K</div><div class="stat-bottom"><span class="positive">↗ 12.6%</span><span>last 30 days</span></div></article><article class="stat-card"><div class="stat-top"><span>Comments</span><span class="stat-icon pink">▤</span></div><div class="stat-value">2,184</div><div class="stat-bottom"><span class="positive">↗ 3.1%</span><span>last 30 days</span></div></article><article class="stat-card"><div class="stat-top"><span>Shares</span><span class="stat-icon green">↗</span></div><div class="stat-value">5,903</div><div class="stat-bottom"><span class="positive">↗ 16.4%</span><span>last 30 days</span></div></article></div>
+        <div class="dashboard-grid analytics-grid"><article class="panel"><div class="panel-heading"><div><h2>Audience growth</h2><p>Illustrative follower trend · last 7 days</p></div><span class="ai-badge">DEMO</span></div><div class="bar-chart"><div class="bar-y"><span>13k</span><span>12.5k</span><span>12k</span><span>11.5k</span></div><div class="bar-area"><div class="bar-grid-lines"><i></i><i></i><i></i><i></i></div><div class="bars"><div><span style="height:46%"></span><small>Mon</small></div><div><span style="height:55%"></span><small>Tue</small></div><div><span style="height:51%"></span><small>Wed</small></div><div><span style="height:72%"></span><small>Thu</small></div><div><span style="height:64%"></span><small>Fri</small></div><div><span style="height:84%"></span><small>Sat</small></div><div><span style="height:96%"></span><small>Sun</small></div></div></div></div></article><article class="panel"><div class="panel-heading"><div><h2>Audience snapshot</h2><p>Demographics shown when available</p></div></div><div class="audience-empty"><span>◎</span><strong>Connect TikTok to see your audience</strong><p>Age, location, and active-time insights depend on data access granted by TikTok.</p><button class="text-button" type="button" data-go="settings">See connection options →</button></div></article></div>
+        <div class="panel top-content"><div class="panel-heading"><div><h2>Top-performing videos</h2><p>Demo examples · connect your account for actual results</p></div><button class="text-button" type="button" data-go="settings">View data setup →</button></div><div class="video-table"><div class="video-row table-header"><span>VIDEO</span><span>VIEWS</span><span>ENGAGEMENT</span><span>FOLLOWERS</span></div><div class="video-row"><span><i class="video-thumb thumb-purple">▶</i><strong>One thing I wish I knew earlier…</strong></span><span>48.2K</span><span class="positive">8.9%</span><span>+312</span></div><div class="video-row"><span><i class="video-thumb thumb-blue">▶</i><strong>A little reminder for today</strong></span><span>31.7K</span><span class="positive">7.2%</span><span>+204</span></div><div class="video-row"><span><i class="video-thumb thumb-pink">▶</i><strong>Come with me behind the scenes</strong></span><span>24.1K</span><span class="positive">6.4%</span><span>+126</span></div></div></div>
+      </section>
+
+      <section class="page" id="page-assistant">
+        <div class="page-heading"><div><p class="eyebrow">YOUR CREATOR SIDEKICK</p><h1>Ask <span class="gradient-text">Orbit.</span></h1><p class="heading-subtitle">A practical brainstorm partner for your next creator move.</p></div><span class="ai-badge">✦ ASSISTANT</span></div>
+        <div class="chat-layout panel"><div class="chat-top"><div class="assistant-avatar">✧</div><div><strong>Orbit assistant</strong><small><i></i> Ready to brainstorm</small></div><span class="chat-context">Creator workspace</span></div><div class="chat-messages" id="chatMessages"><div class="message assistant-message"><div class="message-avatar">✧</div><div class="message-body"><span class="message-author">Orbit</span><p>Hey Nanayaw! I can help you plan content, draft captions, think through analytics, or shape a reply. What are you working on?</p><small>Now</small></div></div><div class="suggestion-row"><button type="button" class="prompt-chip">Give me 10 video ideas</button><button type="button" class="prompt-chip">Draft a caption</button><button type="button" class="prompt-chip">How do I read engagement rate?</button></div></div><form class="chat-input" id="chatForm"><input id="chatInput" type="text" placeholder="Ask about content, captions, or growth..." autocomplete="off" aria-label="Message Orbit"><button type="submit" class="send-button" aria-label="Send message">↑</button></form><p class="chat-footnote">Orbit provides general suggestions. Demo account metrics are not live TikTok data.</p></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><p class="eyebrow">YOUR ACCOUNT, YOUR PERMISSIONS</p><h1>Settings & <span class="gradient-text">integrations.</span></h1><p class="heading-subtitle">Connect through official APIs when available. Never share your TikTok password.</p></div></div>
+        <div class="settings-grid"><article class="panel connection-card"><div class="connection-header"><div class="integration-logo">♪</div><div><h2>TikTok</h2><p>Official account connection</p></div><span class="status-tag disconnected"><i></i> Not connected</span></div><p class="connection-description">TikTok API access depends on app review, approved scopes, and account eligibility. This demo workspace has no credentials or account connection configured.</p><div class="permission-list"><span>○ Read profile and authorized analytics</span><span>○ Review supported video publishing options</span><span>○ No password collection or browser automation</span></div><button type="button" class="primary-button" id="connectButton">View setup requirements <span>→</span></button></article>
+        <article class="panel settings-card"><div class="panel-heading"><div><h2>Privacy & safety</h2><p>Designed for creator control</p></div><span class="stat-icon green">✓</span></div><div class="setting-row"><div><strong>Manual engagement only</strong><small>Likes, follows, and comments always require your action.</small></div><span class="toggle on" aria-label="Enabled"></span></div><div class="setting-row"><div><strong>Local-only planner</strong><small>Content drafts and schedule are stored in this browser.</small></div><span class="toggle on" aria-label="Enabled"></span></div><div class="setting-row"><div><strong>API keys</strong><small>No API keys are stored in this client-side demo.</small></div><span class="secure-label">⌑ Secure</span></div></article>
+        <article class="panel setup-card"><div class="panel-heading"><div><h2>What you need for live data</h2><p>Developer setup checklist</p></div></div><ol><li><span>1</span><div><strong>Create a TikTok developer app</strong><small>Register through the official TikTok for Developers portal.</small></div></li><li><span>2</span><div><strong>Request eligible API products and scopes</strong><small>Approval and availability vary. Read-only data is not universal.</small></div></li><li><span>3</span><div><strong>Implement OAuth on a secure backend</strong><small>Keep client secrets server-side; use least-privilege scopes and token revocation.</small></div></li><li><span>4</span><div><strong>Request review before publishing</strong><small>Publishing APIs have eligibility and user-consent requirements.</small></div></li></ol><a class="text-button" href="https://developers.tiktok.com/" target="_blank" rel="noopener noreferrer">Open TikTok for Developers ↗</a></article>
+        <article class="panel goals-card"><div class="panel-heading"><div><h2>Growth goals</h2><p>Ambitious targets are not guaranteed outcomes.</p></div><span class="stat-icon purple">◎</span></div><div class="goal-item"><div><strong>Followers</strong><span>10,000 / day target</span></div></div><div class="goal-item"><div><strong>Likes</strong><span>50,000 / day target</span></div></div><p class="disclaimer">Targets are aspirational, not forecasts or promised results. No platform can guarantee or automatically produce these numbers through genuine organic growth.</p></article></div>
+      </section>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button><span class="modal-icon">▦</span><h2 id="modalTitle">Schedule a content reminder</h2><p>Save a local reminder for a post you plan to publish manually.</p><form id="scheduleForm"><label for="postTitle">Post idea or title</label><input id="postTitle" required maxlength="100" placeholder="e.g. 3 lessons from my first month"><label for="postDate">Date and time</label><input id="postDate" type="datetime-local" required><label for="postCaption">Caption draft <span>(optional)</span></label><textarea id="postCaption" rows="3" maxlength="500" placeholder="Add a caption draft..."></textarea><div class="modal-actions"><button type="button" class="outline-button" id="modalCancel">Cancel</button><button type="submit" class="primary-button">Save reminder</button></div></form></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
