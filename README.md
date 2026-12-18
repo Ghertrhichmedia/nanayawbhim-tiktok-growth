@@ -38,7 +38,7 @@ GitHub Pages supports the interface and browser-only tools, but it cannot secure
 
 ### Enable live Gemini assistant
 
-1. Revoke the API key that was pasted into chat. Create a replacement key in the Google AI Studio account that owns the Gemini project. Do not send the replacement in chat, add it to Git, or paste it into frontend files.
+1. If an API key has been shared in chat or another public place, revoke it first. Create a replacement key in the Google AI Studio account that owns the Gemini project. Do not send the replacement in chat, add it to Git, or paste it into frontend files.
 2. Install Wrangler, authenticate with your Cloudflare account, and deploy the Worker:
 
    ```powershell

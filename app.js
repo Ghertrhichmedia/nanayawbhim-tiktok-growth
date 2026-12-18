@@ -256,13 +256,13 @@ document.getElementById("chatForm").addEventListener("submit", event => {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ message, account: "@nanayawbhim" })
   }).then(async response => {
-    if (!response.ok) throw new Error(`AI endpoint returned ${response.status}`);
     const data = await response.json();
+    if (!response.ok) throw new Error(data && typeof data.error === "string" ? data.error : `AI endpoint returned ${response.status}`);
     if (!data || typeof data.reply !== "string") throw new Error("AI endpoint returned an invalid response");
     addMessage(data.reply, "assistant");
   }).catch(error => {
     console.error("Live AI request failed.", error);
-    addMessage("The live AI connection is unavailable. No API key or secret was exposed by this page. You can continue using local planning tools.", "assistant");
+    addMessage(`Live AI request failed: ${error.message}. You can continue using local planning tools.`, "assistant");
   });
 });
 document.querySelectorAll(".prompt-chip").forEach(button => button.addEventListener("click", () => {
