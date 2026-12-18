@@ -34,9 +34,28 @@ No legitimate tool can guarantee 10,000 new followers and 50,000 likes every day
 
 The GitHub Actions workflow in `.github/workflows/pages.yml` deploys the static application to GitHub Pages.
 
-GitHub Pages supports the interface and browser-only tools, but it cannot securely store API keys or perform TikTok OAuth. Live Gemini and TikTok features require a separate HTTPS backend. Configure only public URLs in `app-config.js`:
+GitHub Pages supports the interface and browser-only tools, but it cannot securely store API keys or perform TikTok OAuth. A Gemini Worker is provided in `cloudflare/`.
+
+### Enable live Gemini assistant
+
+1. Revoke the API key that was pasted into chat. Create a replacement key in the Google AI Studio account that owns the Gemini project. Do not send the replacement in chat, add it to Git, or paste it into frontend files.
+2. Install Wrangler, authenticate with your Cloudflare account, and deploy the Worker:
+
+   ```powershell
+   npm install --global wrangler
+   wrangler login
+   cd cloudflare
+   wrangler secret put GEMINI_API_KEY
+   wrangler deploy
+   ```
+
+   Enter the rotated key only in Wrangler's secure terminal prompt. The Worker limits requests to 10 per minute per IP, rejects messages over 2,000 characters, and allows browser requests only from this Pages origin. CORS is not authentication; configure a Gemini API quota/budget and Cloudflare abuse protections before sharing the public endpoint.
+3. Copy the deployed Worker URL (normally `https://orbit-ai-assistant.<your-subdomain>.workers.dev`) into `aiApiEndpoint` in `app-config.js`, adding `/` if required.
+4. Commit and push that public URL change. GitHub Actions will redeploy the site. The API key remains stored only as a Cloudflare Worker secret.
+
+Configure only public URLs in `app-config.js`:
 
 - `aiApiEndpoint`: server endpoint that accepts `{ message, account }` and returns `{ reply }`.
 - `tiktokApiEndpoint`: server route that starts TikTok OAuth.
 
-Keep Gemini and TikTok credentials as encrypted environment variables on the backend. Never put a secret API key in `app-config.js`, `index.html`, or repository files. The backend must validate users, protect OAuth state and cookies, apply CSRF protections, enforce least-privilege scopes, and keep TikTok tokens server-side.
+Never put a secret API key in `app-config.js`, `index.html`, or repository files. A separate secure backend is still required for TikTok OAuth and account features; the Gemini Worker does not connect to TikTok.

@@ -1,0 +1,8 @@
+name = "orbit-ai-assistant"
+main = "worker.mjs"
+compatibility_date = "2026-12-17"
+
+[[ratelimits]]
+name = "AI_LIMITER"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
